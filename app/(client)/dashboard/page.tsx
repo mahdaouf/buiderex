@@ -163,7 +163,7 @@ export default function Dashboard() {
     },
   ];
 
-  const [selectedTradespeople, setSelectedTradespeople] = useState([]);
+  const [selectedTradespeople, setSelectedTradespeople] = useState<string[]>([]);
 
   const toggleInvite = (name: string) => {
     if (selectedTradespeople.includes(name)) {

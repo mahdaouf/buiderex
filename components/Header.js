@@ -36,9 +36,6 @@ export default function Header() {
   const isTradespersonAuthenticatedPage = [
     "/new-leads",
     "/activity",
-    "/activity-loft",
-    "/activity-chat",
-    "/activity-job",
     "/activity-hired",
     "/activity-interested",
     "/activity-closed",
@@ -118,7 +115,7 @@ export default function Header() {
                   My Jobs
                 </Link>
                 <Link
-                  href="/profile"
+                  href="/profile-trade"
                   className={`text-[#4A4A4A] font-medium font-inter ${
                     pathname === "/profile"
                       ? "text-[#A1C5FF]"

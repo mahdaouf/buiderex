@@ -7,7 +7,7 @@ import Header from "../../../components/Header";
 import { useState, FC, ComponentProps } from 'react';
 import { 
   UserCircle, UserCog, Bell, LogOut, Pencil, Eye, Check, 
-  Contact, LifeBuoy, Mail, X // Added X for the close button
+  Contact, LifeBuoy, Mail, X 
 } from 'lucide-react';
 
 //================================================================//
@@ -151,55 +151,56 @@ const Sidebar: FC<{ onLogoutClick: () => void }> = ({ onLogoutClick }) => {
 };
 
 //================================================================//
-// 4. RIGHT SIDE COMPONENTS (Updated Layout)
+// 4. RIGHT SIDE COMPONENTS (Updated to match Image)
 //================================================================//
 
 const ToggleSwitch: FC<{ checked: boolean; onChange: () => void; id: string }> = ({ checked, onChange, id }) => (
   <label htmlFor={id} className="relative inline-flex items-center cursor-pointer">
     <input type="checkbox" id={id} checked={checked} onChange={onChange} className="sr-only peer" />
-    <div className="w-12 h-7 bg-gray-200 rounded-full peer peer-checked:bg-[#A5B4FC] transition-colors"></div>
+    <div className="w-12 h-7 bg-gray-200 rounded-full peer peer-checked:bg-[#0066FF] transition-colors"></div>
     <div className={`absolute left-1 top-1 bg-white rounded-full h-5 w-5 shadow-sm transition-transform peer-checked:translate-x-5`}></div>
   </label>
 );
 
-// Updated to use justify-between for full width separation
 const ToggleSetting: FC<{ label: string, id: string, checked: boolean, onChange: () => void }> = ({ label, id, checked, onChange }) => (
-  <div className="flex justify-between items-center w-full">
-    <span className="text-gray-700">{label}</span>
+  <div className="flex justify-between items-center w-full py-3">
+    <span className="text-gray-600 font-medium">{label}</span>
     <ToggleSwitch id={id} checked={checked} onChange={onChange} />
   </div>
 );
 
-// Updated Layout: Vertical stack (Text top, Inputs bottom)
-const PreferenceRow: FC<{ title: string; description: string; children: React.ReactNode }> = ({ title, description, children }) => (
-  <div className="flex flex-col py-6 border-b border-gray-200">
+// Updated PreferenceRow for the new look
+const PreferenceRow: FC<{ title: string; description: string; children: React.ReactNode; noBorder?: boolean }> = ({ title, description, children, noBorder = false }) => (
+  <div className={`flex flex-col py-6 ${!noBorder ? 'border-b border-gray-100' : ''}`}>
     <div className="mb-4">
-      <h3 className="text-[16px] font-bold text-gray-900">{title}</h3>
-      <p className="mt-1 text-sm text-gray-500">{description}</p>
+      <h3 className="text-sm font-bold text-gray-900">{title}</h3>
+      <p className="mt-1 text-xs text-gray-500">{description}</p>
     </div>
-    <div className="space-y-4 w-full">
+    <div className="space-y-0 w-full">
       {children}
     </div>
   </div>
 );
 
 const SectionHeader: FC<{ title: string }> = ({ title }) => (
-  <h2 className="text-[19px] font-bold text-gray-900 pt-8 pb-2">{title}</h2>
+  <h2 className="text-[19px] font-bold text-gray-900 mt-8 mb-4">{title}</h2>
 );
 
 const MainContent = () => {
   const [settings, setSettings] = useState({
-    newLeads: true,
-    dailySummary: true,
-    invitesEmail: false,
-    invitesSms: true,
-    messages: false,
-    closedJobs: true,
-    hiredStatus: true,
-    marketing: true,
-    specialOffersEmail: true,
-    specialOffersCall: true,
-    research: true,
+    // Tradespeople section
+    tradesEmail: false,
+    tradesSms: true,
+    
+    // Marketing section
+    marketingConsent: true,
+    newsletterEmail: true,
+    jobReviewsEmail: true,
+    promotionsEmail: true,
+    promotionsCall: true,
+    
+    // Research section
+    researchEmail: true,
   });
 
   const handleToggle = (key: keyof typeof settings) => {
@@ -209,68 +210,65 @@ const MainContent = () => {
   return (
     <div className="max-w-4xl">
       <h1 className="text-3xl font-bold text-gray-900">Notifications</h1>
-      <p className="mt-2 text-sm text-gray-600">
-        Personalize your notification preferences at any time. See our <a href="#" className="text-gray-900 underline">privacy policy</a>.
+      <p className="mt-2 text-sm text-gray-600 mb-8">
+        Personalise your notification preferences at any time. See our <a href="#" className="text-blue-500 hover:underline">privacy policy</a>.
       </p>
 
-      <div className="mt-4">
-        <SectionHeader title="Lead and job updates" />
-        
-        <PreferenceRow title="New leads" description="Relevant leads as soon as they are posted.">
-          <ToggleSetting label="Email" id="newLeads" checked={settings.newLeads} onChange={() => handleToggle('newLeads')} />
-        </PreferenceRow>
-
-        <PreferenceRow title="Daily lead summary" description="Summary of relevant leads in the last 24 hours.">
-          <ToggleSetting label="Email" id="dailySummary" checked={settings.dailySummary} onChange={() => handleToggle('dailySummary')} />
-        </PreferenceRow>
-        
-        <PreferenceRow title="Invites from customers" description="A customer invites you to talk about a lead.">
-          <ToggleSetting label="Email" id="invitesEmail" checked={settings.invitesEmail} onChange={() => handleToggle('invitesEmail')} />
-          <ToggleSetting label="SMS" id="invitesSms" checked={settings.invitesSms} onChange={() => handleToggle('invitesSms')} />
-        </PreferenceRow>
-
-        <PreferenceRow title="Messages and job status" description="New messages, new contacts, being hired, job completion and reviews.">
-          <ToggleSetting label="Email" id="messages" checked={settings.messages} onChange={() => handleToggle('messages')} />
-        </PreferenceRow>
-        
-        <PreferenceRow title="Closed Jobs" description="Closed jobs and unsuccessful hires.">
-          <ToggleSetting label="Email" id="closedJobs" checked={settings.closedJobs} onChange={() => handleToggle('closedJobs')} />
-        </PreferenceRow>
-
-        <PreferenceRow title="Hired status" description="Let us know if you were hired.">
-          <ToggleSetting label="Email" id="hiredStatus" checked={settings.hiredStatus} onChange={() => handleToggle('hiredStatus')} />
-        </PreferenceRow>
-
-
-        <SectionHeader title="Marketing communications" />
-
-        <div className="py-6 border-b border-gray-200">
-          <label htmlFor="marketing" className="flex items-center cursor-pointer group select-none">
-            <div className="relative">
-              <input type="checkbox" id="marketing" checked={settings.marketing} onChange={() => handleToggle('marketing')} className="sr-only peer" />
-              <div className="w-6 h-6 border-2 border-gray-400 rounded bg-white peer-checked:bg-[#1F2937] peer-checked:border-[#1F2937] transition-colors flex items-center justify-center">
-                 <Check className="w-4 h-4 text-white opacity-0 peer-checked:opacity-100" strokeWidth={3} />
-              </div>
-            </div>
-            <span className="ml-3 text-base font-medium text-gray-900">Receive marketing communications.</span>
-          </label>
+      {/* --- Section 1: Lead and job updates --- */}
+      <SectionHeader title="Lead and job updates" />
+      
+      <div className="pb-4">
+        <div className="mb-4">
+          <h3 className="text-sm font-bold text-gray-900">From tradespeople</h3>
+          <p className="mt-1 text-xs text-gray-500">Notifications when a tradesperson is interested in your job.</p>
         </div>
-
-
-        <SectionHeader title="Special offers and promotions" />
-
-        <PreferenceRow title="Special offers and promotions" description="Receive our offers, feedback requests, surveys, product news and related services.">
-          <ToggleSetting label="Email" id="specialOffersEmail" checked={settings.specialOffersEmail} onChange={() => handleToggle('specialOffersEmail')} />
-          <ToggleSetting label="Call" id="specialOffersCall" checked={settings.specialOffersCall} onChange={() => handleToggle('specialOffersCall')} />
-        </PreferenceRow>
-        
-
-        <SectionHeader title="Help us improve" />
-
-        <PreferenceRow title="Research" description="Participate in paid and unpaid research.">
-          <ToggleSetting label="Email" id="research" checked={settings.research} onChange={() => handleToggle('research')} />
-        </PreferenceRow>
+        <div className="space-y-1">
+          <ToggleSetting label="Email" id="tradesEmail" checked={settings.tradesEmail} onChange={() => handleToggle('tradesEmail')} />
+          <ToggleSetting label="SMS" id="tradesSms" checked={settings.tradesSms} onChange={() => handleToggle('tradesSms')} />
+        </div>
       </div>
+
+      <div className="border-b border-gray-100 my-2"></div>
+
+
+      {/* --- Section 2: Marketing communications --- */}
+      <SectionHeader title="Marketing communications" />
+
+      {/* Global Checkbox */}
+      <div className="py-4">
+        <label htmlFor="marketing" className="flex items-center cursor-pointer group select-none">
+          <div className="relative">
+            <input type="checkbox" id="marketing" checked={settings.marketingConsent} onChange={() => handleToggle('marketingConsent')} className="sr-only peer" />
+            <div className="w-5 h-5 border-2 border-gray-600 rounded bg-white peer-checked:bg-[#1F2937] peer-checked:border-[#1F2937] transition-colors flex items-center justify-center">
+               <Check className="w-3.5 h-3.5 text-white opacity-0 peer-checked:opacity-100" strokeWidth={4} />
+            </div>
+          </div>
+          <span className="ml-3 text-sm font-medium text-gray-800">Receive marketing communications.</span>
+        </label>
+      </div>
+
+      {/* Sub sections */}
+      <PreferenceRow title="Newsletter" description="Our fortnightly newsletter with advice, related services and pricing guides.">
+        <ToggleSetting label="Email" id="newsletterEmail" checked={settings.newsletterEmail} onChange={() => handleToggle('newsletterEmail')} />
+      </PreferenceRow>
+
+      <PreferenceRow title="Job Reviews" description="Reminders to review the tradesperson on our platform.">
+        <ToggleSetting label="Email" id="jobReviewsEmail" checked={settings.jobReviewsEmail} onChange={() => handleToggle('jobReviewsEmail')} />
+      </PreferenceRow>
+
+      <PreferenceRow title="Promotions" description="Receive our feedback requests, product news, sweepstakes and surveys.">
+        <ToggleSetting label="Email" id="promotionsEmail" checked={settings.promotionsEmail} onChange={() => handleToggle('promotionsEmail')} />
+        <ToggleSetting label="Call" id="promotionsCall" checked={settings.promotionsCall} onChange={() => handleToggle('promotionsCall')} />
+      </PreferenceRow>
+
+
+      {/* --- Section 3: Help us improve --- */}
+      <SectionHeader title="Help us improve" />
+
+      <PreferenceRow title="Research" description="Participate in paid and unpaid research." noBorder={true}>
+        <ToggleSetting label="Email" id="researchEmail" checked={settings.researchEmail} onChange={() => handleToggle('researchEmail')} />
+      </PreferenceRow>
+
     </div>
   );
 };

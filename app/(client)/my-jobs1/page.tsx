@@ -385,7 +385,9 @@ export default function JobDashboard() {
       <div className="bg-white px-6 py-4 ml-65 mt-10 mr-40">
         <div className="flex items-center text-sm text-gray-500 mb-2">
           <ChevronRight className="w-4 h-4 rotate-180 mr-1" />
-          <span className="underline cursor-pointer">My jobs</span>
+          <a
+            href="/my-jobs">
+          <span className="underline cursor-pointer">My jobs</span></a>
         </div>
         <h1 className="text-2xl font-bold text-gray-900">
           Responses to your job: Architectural Services
